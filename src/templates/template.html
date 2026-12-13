@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Официальный сайт администрации: электронная приёмная обращений граждан">
+    <title>Электронная приёмная</title>
+    <link rel="canonical" href="{{ request.url }}">
+    <link rel="icon" href="/static/images/template/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="header_brand">
+                <a href="{{ url_for('home.index') }}" class="header_brand_title">
+                    <img src="/static/images/template/logo.png" class="header_brand_title_logo" alt="Электронная приёмная">
+                    <span class="header_brand_title_text">Электронная приёмная</span>
+                </a>
+            </div>
+            <button class="burger" id="burgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav" id="navMenu">
+                {% if main %}
+                    <a href="#services">Возможности</a>
+                    <a href="#tech">Категории</a>
+                    <a href="#steps">Порядок рассмотрения</a>
+                    <a href="#contact">Обращение</a>
+                {% else %}
+                    {% if current_user %}
+                        {% if current_user.role == 'admin' %}
+                            <a href="{{ url_for('admin.admin_panel') }}">Панель управления</a>
+                        {% endif %}
+                        <a href="{{ url_for('applications.list_applications') }}">Обращения</a>
+                        <a href="{{ url_for('user.profile') }}">Профиль</a>
+                        <a href="{{ url_for('login.logout') }}">Выход</a>
+                    {% endif %}
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="main">
+            {% block content %}{% endblock %}
+            <div class="main_scroll">
+                <button id="scrollButton" class="main_scroll_button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="footer">
+            <div class="footer_brand">
+                <img src="/static/images/template/logo.png" alt="Электронная приёмная">
+                <span>© <span id="currentYear"></span> Электронная приёмная</span>
+            </div>
+            <div class="footer_social">
+                {% if social_telegram %}
+                    <a href="{{ social_telegram }}" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                        <img src="/static/images/social/telegram.png" alt="Telegram" width="24" height="24">
+                    </a>
+                {% endif %}
+                {% if social_max %}
+                    <a href="{{ social_max }}" target="_blank" rel="noopener noreferrer" aria-label="Max">
+                        <img src="/static/images/social/max.png" alt="Max" width="24" height="24">
+                    </a>
+                {% endif %}
+                {% if social_vk %}
+                    <a href="{{ social_vk }}" target="_blank" rel="noopener noreferrer" aria-label="VK">
+                        <img src="/static/images/social/vk.png" alt="VK" width="24" height="24">
+                    </a>
+                {% endif %}
+                {% if social_youtube %}
+                    <a href="{{ social_youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <img src="/static/images/social/youtube.png" alt="YouTube" width="24" height="24">
+                    </a>
+                {% endif %}
+                {% if social_instagram %}
+                    <a href="{{ social_instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="/static/images/social/instagram.png" alt="Instagram" width="24" height="24">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+    <div id="customModal" class="modal" style="display: none;">
+        <div class="modal_overlay"></div>
+        <div class="modal_content modal_center">
+            <p id="modalMessage">Вы уверены?</p>
+            <div class="modal_buttons">
+                <button id="modalConfirmBtn" class="btn_sm btn_blue">Ок</button>
+                <button id="modalCancelBtn" class="btn_sm btn_red">Отмена</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

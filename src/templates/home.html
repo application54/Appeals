@@ -1,0 +1,122 @@
+{% extends "template.html" %}
+
+{% block content %}
+<section>
+    <div class="main_hero">
+        <h1>Электронная приёмная администрации</h1>
+        <p>Подайте обращение в администрацию онлайн: вопросы ЖКХ, благоустройства, дорог, образования и социальной поддержки. Обращения рассматриваются в соответствии с Федеральным законом от 02.05.2006 № 59-ФЗ</p>
+        <a href="#contact" class="main_hero_button">Подать обращение</a>
+    </div>
+</section>
+<section id="services">
+    <div class="main_services">
+        <h2>Возможности приёмной</h2>
+        <div class="main_services_grid">
+            <div class="main_service_grid_card">
+                <div class="service_icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2D7DD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Приём обращений онлайн</h3>
+                <p>Подайте обращение в администрацию через интернет, без визитов и бумажных заявлений</p>
+            </div>
+            <div class="main_service_grid_card">
+                <div class="service_icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2D7DD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                </div>
+                <h3>Рассмотрение по закону</h3>
+                <p>Каждое обращение регистрируется и рассматривается в сроки, установленные законом</p>
+            </div>
+            <div class="main_service_grid_card">
+                <div class="service_icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2D7DD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </div>
+                <h3>Ответ заявителю</h3>
+                <p>Результат рассмотрения направляется на указанный вами контакт, обращения не остаются без ответа</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="tech">
+    <div class="main_tech">
+        <h2>Категории обращений</h2>
+        <div class="main_tech_list">
+            <span>ЖКХ</span>
+            <span>Благоустройство</span>
+            <span>Дороги и транспорт</span>
+            <span>Образование</span>
+            <span>Здравоохранение</span>
+            <span>Социальная поддержка</span>
+            <span>Экология</span>
+            <span>Земля и имущество</span>
+            <span>Строительство</span>
+            <span>Другое</span>
+        </div>
+    </div>
+</section>
+<section id="steps">
+    <div class="main_steps">
+        <h2>Порядок рассмотрения обращения</h2>
+        <div class="main_steps_list">
+            <div class="main_steps_list_step">
+                <h4>Подача</h4>
+                <p>Заполните форму обращения: укажите ФИО, контакт для связи и текст обращения</p>
+            </div>
+            <div class="main_steps_list_step">
+                <h4>Регистрация</h4>
+                <p>Обращение регистрируется в течение 3 дней с момента поступления</p>
+            </div>
+            <div class="main_steps_list_step">
+                <h4>Рассмотрение</h4>
+                <p>Обращение рассматривается в течение 30 дней со дня регистрации</p>
+            </div>
+            <div class="main_steps_list_step">
+                <h4>Проверка</h4>
+                <p>По фактам, указанным в обращении, проводится проверка и запрашиваются необходимые сведения</p>
+            </div>
+            <div class="main_steps_list_step">
+                <h4>Ответ</h4>
+                <p>Результат рассмотрения направляется на указанный вами контакт для связи</p>
+            </div>
+            <div class="main_steps_list_step">
+                <h4>Контроль</h4>
+                <p>Обращение остаётся на контроле до полного исполнения принятых по нему решений</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact">
+    <div class="main_contact">
+        <h2>Подать обращение</h2>
+        <div class="panel panel_contact">
+            <h3>Форма обращения</h3>
+            <form action="{{ url_for('applications.add_application') }}" method="POST" class="form" autocomplete="off">
+                <label for="name">Ваше ФИО</label>
+                <input type="text" id="name" name="client_name" placeholder="Иванов Иван Иванович" autocomplete="name" required>
+                <div class="contact_type_row" role="radiogroup" aria-label="Тип связи">
+                    <label>Тип связи</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="contact_type" value="phone" checked> Телефон</label>
+                        <label><input type="radio" name="contact_type" value="telegram"> Telegram</label>
+                        <label><input type="radio" name="contact_type" value="max"> Max</label>
+                    </div>
+                </div>
+                <label for="client_contact">Контакт</label>
+                <input type="text" id="client_contact" name="client_contact" placeholder="Телефон или никнейм" required>
+                <label for="message">Текст обращения</label>
+                <textarea id="message" name="description" rows="5" placeholder="Изложите суть обращения" required></textarea>
+                <button type="submit">Отправить обращение</button>
+            </form>
+        </div>
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "template.html" %}
+
+{% block content %}
+<section>
+    <div class="page">
+        <h1>Панель управления</h1>
+        <div class="panel panel_table">
+            <h3>Сотрудники</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                        <th>Имя</th>
+                        <th>Роль</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr data-id="{{ user.id }}">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.login }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>
+                            {% if user.role == 'admin' %}
+                                Администратор
+                            {% else %}
+                                Оператор
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user.role != 'admin' %}
+                                <div class="admin_actions">
+                                    <button class="btn_sm btn_blue btn_reset_password" data-id="{{ user.id }}">Сбросить пароль</button>
+                                    <button class="btn_sm btn_red btn_delete_user" data-id="{{ user.id }}">Удалить</button>
+                                </div>
+                            {% else %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="panel">
+            <h3>Добавить сотрудника</h3>
+            <form id="createManagerForm" action="{{ url_for('admin.create_manager') }}" method="POST" class="form">
+                <label for="new_login">Логин</label>
+                <input type="text" id="new_login" name="login" placeholder="Логин" autocomplete="off" required>
+                <label for="new_password">Пароль</label>
+                <input type="password" id="new_password" name="password" placeholder="Пароль" autocomplete="new-password" required>
+                <label for="new_name">Имя</label>
+                <input type="text" id="new_name" name="name" placeholder="Имя" autocomplete="off" required>
+                <button type="submit">Создать</button>
+            </form>
+        </div>
+        <div id="resetPasswordModal" class="modal reset_modal" style="display: none;">
+            <div class="modal_content">
+                <h3>Сброс пароля</h3>
+                <form id="resetPasswordForm" action="#" method="POST" class="form">
+                    <input type="hidden" id="reset_user_id" name="user_id">
+                    <label for="reset_new_password">Новый пароль</label>
+                    <input type="password" id="reset_new_password" name="new_password" placeholder="Пароль" autocomplete="new-password" required>
+                    <div class="modal_buttons">
+                        <button type="submit" class="btn_sm btn_blue">Ок</button>
+                        <button type="button" class="btn_sm btn_red" id="resetCancelBtn">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+</section>
+{% endblock %}

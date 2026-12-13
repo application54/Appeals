@@ -1,0 +1,41 @@
+{% extends "template.html" %}
+
+{% block content %}
+<section>
+    <div class="page">
+        <h1>Профиль</h1>
+        <div class="panel">
+            <p><strong>Логин:</strong> {{ current_user.login }}</p>
+            <p><strong>Имя:</strong> {{ current_user.name }}</p>
+            <p><strong>Роль:</strong>
+                {% if current_user.role == 'admin' %}
+                    Администратор
+                {% else %}
+                    Оператор
+                {% endif %}
+            </p>
+        </div>
+        <div class="panel">
+            <h3>Изменить имя</h3>
+            <form id="editNameForm" action="{{ url_for('user.update_name') }}" method="POST" class="form">
+                <input type="hidden" name="user_id" value="{{ current_user.id }}">
+                <label for="new_name">Имя</label>
+                <input type="text" id="new_name" name="new_name" value="{{ current_user.name }}" placeholder="Имя" autocomplete="name" required>
+                <button type="submit">Сохранить</button>
+            </form>
+        </div>
+        <div class="panel">
+            <h3>Изменить пароль</h3>
+            <form id="editPasswordForm" action="{{ url_for('user.update_password') }}" method="POST" class="form">
+                <input type="hidden" name="user_id" value="{{ current_user.id }}">
+                <label for="new_password">Пароль</label>
+                <input type="password" id="new_password" name="new_password" placeholder="Пароль" autocomplete="new-password" required>
+                <label for="confirm_password">Подтвердите пароль</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Подтвердите пароль" autocomplete="new-password" required>
+                <button type="submit">Сменить пароль</button>
+            </form>
+        </div>
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+</section>
+{% endblock %}

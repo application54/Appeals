@@ -1,0 +1,76 @@
+{% extends "template.html" %}
+
+{% block content %}
+<section>
+    <div class="page">
+        <h1>Обращения</h1>
+        <div class="panel panel_table">
+            <div class="filter-tabs">
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('applications.list_applications', filter='all') }}" class="tab {% if active_filter == 'all' %}active{% endif %}">Все</a>
+                    <a href="{{ url_for('applications.list_applications', filter='new') }}" class="tab {% if active_filter == 'new' %}active{% endif %}">Новые</a>
+                {% else %}
+                    <a href="{{ url_for('applications.list_applications', filter='new') }}" class="tab {% if active_filter == 'new' %}active{% endif %}">Новые</a>
+                    <a href="{{ url_for('applications.list_applications', filter='mine') }}" class="tab {% if active_filter == 'mine' %}active{% endif %}">Мои</a>
+                {% endif %}
+            </div>
+            {% if applications %}
+            <table class="table table_wide">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Заявитель</th>
+                        <th>Контакт</th>
+                        <th>Текст обращения</th>
+                        <th>Статус</th>
+                        <th>Оператор</th>
+                        <th>Дата создания</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr data-id="{{ app.id }}">
+                        <td>{{ app.id }}</td>
+                        <td>{{ app.client_name }}</td>
+                        <td>{{ app.client_contact }}</td>
+                        <td>{{ app.description }}</td>
+                        <td>
+                            {% if app.status == 'new' %}
+                                <span class="badge badge_blue">Новое</span>
+                            {% else %}
+                                <span class="badge badge_orange">В работе</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if app.manager_name %}
+                                {{ app.manager_name }}
+                            {% else %}
+                            {% endif %}
+                        </td>
+                        <td>{{ app.created_at.strftime('%d.%m.%Y %H:%M') if app.created_at else '' }}</td>
+                        <td>
+                            {% if current_user.role == 'admin' %}
+                                <button class="btn_sm btn_red button_delete" data-id="{{ app.id }}">Удалить</button>
+                            {% elif current_user.role == 'manager' %}
+                                {% if app.status == 'new' %}
+                                    <button class="btn_sm btn_blue button_take" data-id="{{ app.id }}">Принять</button>
+                                {% elif app.status == 'taken' and app.manager_id == current_user.id %}
+                                    <button class="btn_sm btn_orange button_release" data-id="{{ app.id }}">Вернуть</button>
+                                {% else %}
+                                {% endif %}
+                            {% else %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>Обращений пока нет</p>
+            {% endif %}
+        </div>
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+</section>
+{% endblock %}

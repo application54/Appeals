@@ -1,0 +1,17 @@
+{% extends "template.html" %}
+
+{% block content %}
+<section>
+    <div class="panel panel_login">
+        <h1>Вход для сотрудников</h1>
+        <form id="loginForm" action="{{ url_for('login.login') }}" method="POST" class="form">
+            <label for="login">Логин</label>
+            <input type="text" id="login" name="login" placeholder="Логин" autocomplete="username" required>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" placeholder="Пароль" autocomplete="current-password" required>
+            <button type="submit">Войти</button>
+        </form>
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+</section>
+{% endblock %}
